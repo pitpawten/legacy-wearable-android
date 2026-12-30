@@ -6,9 +6,9 @@ This is unofficial alpha software. It is not affiliated with, endorsed by, or su
 
 ## What you install
 
-Most people only need one file from `releases/`:
+Most people only need one file from [releases/](releases/):
 
-- `legacy-wearable-setup-0.3.8-alpha-signed.apk` — Legacy Wearable Manager. It installs the other three apps.
+- [`legacy-wearable-setup-0.3.8-alpha-signed.apk`](releases/legacy-wearable-setup-0.3.8-alpha-signed.apk) — Legacy Wearable Manager. It installs the other three apps.
 
 Those three apps are also published separately:
 
