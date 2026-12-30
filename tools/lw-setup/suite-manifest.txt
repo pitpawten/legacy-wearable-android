@@ -1,0 +1,6 @@
+# Shared suite list for Setup APK assets and scripts/04-install-legacy.ps1
+# Additive only — append rows later; do not merge packages into one process.
+# kind   artifact                 package                         required
+required accessory-signed.apk     com.legacywearable.accessory    yes
+required wearable-signed.apk      com.legacywearable.watchmanager yes
+required gearoplugin-signed.apk   com.legacywearable.gearoplugin  yes

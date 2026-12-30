@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Legacy Wearable Manager</string>
+    <string name="title">Legacy Wearable Manager</string>
+    <string name="subtitle">Install and update the Legacy Wearable app and required components for the Gear S3. The Stock Galaxy Wearable app remains untouched (if installed) and newer Buds/Watches will continue to work uninterrupted.</string>
+    <string name="disclaimer">Not affiliated with Samsung. As-is for personal / entertainment use. Keep stock Galaxy Wearable installed for Buds / newer watches. Long-press a component to uninstall it. Use Uninstall all / Reinstall all from the buttons when needed.</string>
+
+    <string name="component_accessory">Legacy Accessory</string>
+    <string name="component_wearable">Legacy Wearable App</string>
+    <string name="component_plugin">Legacy Plugin</string>
+
+    <string name="desc_accessory">Required component that carries the Bluetooth/SAP link and file transfer between phone and watch.</string>
+    <string name="desc_wearable">The main Legacy Wearable app which allows you to use the S3 on newer phones.</string>
+    <string name="desc_plugin">Required component that provides the Gear S3 home UI and Host Manager device settings.</string>
+
+    <string name="row_status_missing">Missing</string>
+    <string name="row_status_ok">Installed</string>
+    <string name="row_status_update">Update</string>
+    <string name="row_status_failed">Failed</string>
+    <string name="row_status_asset_missing">Unavailable</string>
+
+    <string name="suite_summary">%1$d of %2$d installed</string>
+    <string name="suite_summary_updates">%1$d of %2$d installed · %3$d update(s)</string>
+
+    <string name="install_missing">Install All Missing</string>
+    <string name="update_suite">Update suite</string>
+    <string name="reinstall_all">Reinstall all</string>
+    <string name="uninstall_all">Uninstall all</string>
+    <string name="row_install">Install</string>
+    <string name="row_update">Update</string>
+    <string name="row_retry">Retry</string>
+    <string name="row_uninstall">Uninstall</string>
+    <string name="open_lw">Open Legacy Wearable app</string>
+    <string name="already_ok">Already installed</string>
+
+    <string name="confirm_uninstall_one">Uninstall %1$s?\n\nIts data, including any backups and Library files it holds, will be deleted. Android will ask you to confirm.</string>
+    <string name="confirm_uninstall_all">Uninstall all Legacy suite components?\n\nThis will remove:\n• Legacy Plugin\n• Legacy Wearable App\n• Legacy Accessory\n\nBackups and Library files stored in the app will be deleted. Manager itself stays installed. Stock Galaxy Wearable is not touched.</string>
+    <string name="confirm_uninstall_positive">Uninstall</string>
+    <string name="confirm_cancel">Cancel</string>
+
+    <string name="status_ready">Review components, then install or update.</string>
+    <string name="status_need_permission">Installing the three components requires allowing Manager to install apps. Open the next screen, enable the permission, then return — install continues automatically.</string>
+    <string name="status_installing">Installing… do not leave this screen.</string>
+    <string name="status_installing_one">Installing %1$s (%2$d/%3$d)…</string>
+    <string name="status_permissions_one">Permissions for %1$s (%2$d/%3$d)…</string>
+    <string name="status_uninstalling">Waiting for system uninstall…</string>
+    <string name="status_done">Suite ready. Open Legacy Wearable to continue.</string>
+    <string name="status_component_done">%1$s installed. Install the remaining components when ready.</string>
+    <string name="status_failed">Install failed: %1$s</string>
+    <string name="status_nothing_to_do">All required components are installed. Open Legacy Wearable, or reinstall / uninstall from the buttons below.</string>
+    <string name="suite_missing">This download is incomplete. Please download Legacy Wearable Manager again.</string>
+
+    <string name="status_notification_access">Enable notification access so alerts can appear on the watch.</string>
+    <string name="nl_title">Notification access</string>
+    <string name="nl_message">Watch notifications need Notification access for Legacy Plugin — this is separate from the earlier “Allow notifications” prompt.\n\nOn the next screen, find Legacy Plugin and turn access on. If Android blocks it, open App info for Legacy Plugin, tap the menu, choose Allow restricted settings, and try again. Then return here.</string>
+    <string name="nl_open_settings">Open notification access</string>
+    <string name="nl_continue">Continue</string>
+    <string name="nl_skip">Skip for now</string>
+</resources>

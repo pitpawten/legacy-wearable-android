@@ -1,0 +1,34 @@
+# Secrets / local signing
+legacy.keystore
+legacy.keystore.pass
+*.jks
+*.idsig
+
+# Factory APKs and rebuild outputs stay local
+originals/
+decompiled/
+patched/
+*.apk
+!releases/
+!releases/*.apk
+
+# Tooling dropped in by the builder
+bin/
+vendor/
+tool-installers/
+
+# Helper compile scratch (keep src/ + smali-out/)
+tools/lw-bnr-helper/out/
+tools/lw-bnr-helper/dex/
+tools/lw-perm-helper/out/
+tools/lw-perm-helper/dex/
+tools/lw-library-helper/out/
+tools/lw-library-helper/dex/
+tools/lw-setup/obj/
+tools/lw-setup/out/
+tools/lw-setup/gen/
+tools/lw-setup/assets/
+
+# OS
+Thumbs.db
+Desktop.ini
