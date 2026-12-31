@@ -36,6 +36,8 @@ try {
     & (Join-Path $PSScriptRoot 'Apply-LwFirstSync.ps1') -Check
     & (Join-Path $PSScriptRoot 'Apply-LwCompanionRole.ps1') -Check
     & (Join-Path $PSScriptRoot 'Apply-LwMmsAndWeather.ps1') -Check
+    & (Join-Path $PSScriptRoot 'Apply-LwLogExport.ps1') -Check
+    & (Join-Path $PSScriptRoot 'Apply-LwAboutSanitize.ps1') -Check
 
     foreach ($name in $Apps) {
         $src = Join-Path $decompiledRoot $name

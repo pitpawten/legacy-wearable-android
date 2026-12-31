@@ -7,7 +7,7 @@ $ErrorActionPreference = 'Stop'
 
 # TABLED 2026-11-25: Samsung Pay companion path is encoded below for resume but
 # default-off so Fold rebuilds do not apply Pay pipeline deltas. Flip to $true
-# only when deliberately re-enabling the tabled Samsung Pay companion path.
+# only when un-tabling docs/rfe-samsung-pay.md (see docs/rfe-checklist.md).
 $script:ApplySamsungPayStubs = $false
 
 function Write-StubNote([string]$Msg) { Write-Host "  stub: $Msg" }
@@ -1451,7 +1451,7 @@ function Apply-GearopluginStubs {
     Apply-PseudoStoreWarmSeed
     Apply-MessagesResetSafety
 
-    # Alpha: force phone-local BnR (skip SA/cloud rail) + hide SA / Remote connection rows
+    # RFE-2 V1: force phone-local BnR (skip SA/cloud rail) + hide SA / Remote connection rows
     $bnrFrag = Join-Path $root 'smali_classes2\com\samsung\android\gearoplugin\activity\setting\HMAccountAndBackupFragment.smali'
     $handleBnR = @'
 .method private handleBnRClick()V
@@ -1459,7 +1459,7 @@ function Apply-GearopluginStubs {
 
     sget-object v0, Lcom/samsung/android/gearoplugin/activity/setting/HMAccountAndBackupFragment;->TAG:Ljava/lang/String;
 
-    # Alpha: always open phone-local BnR (ignore support.scloudbackup / bnrPhase).
+    # RFE-2 V1: always open phone-local BnR (ignore support.scloudbackup / bnrPhase).
     const-string v1, "handleBnRClick() force phone-local BnR (legacy dual-stack)"
 
     invoke-static {v0, v1}, Lcom/samsung/android/gearoplugin/util/Log;->d(Ljava/lang/String;Ljava/lang/String;)I
@@ -1551,7 +1551,7 @@ function Apply-GearopluginStubs {
 
     iput-object p1, p0, Lcom/samsung/android/gearoplugin/activity/setting/HMAccountAndBackupFragment;->mHintView:Lcom/samsung/android/gearoplugin/activity/setting/items/HintView;
 
-    # Alpha: hide Samsung Account + Remote connection (SCS); keep Backup & restore row.
+    # RFE-2 V1: hide Samsung Account + Remote connection (SCS); keep Backup & restore row.
     const/16 p1, 0x8
 
     iget-object p2, p0, Lcom/samsung/android/gearoplugin/activity/setting/HMAccountAndBackupFragment;->mAccountlayout:Lcom/samsung/android/gearoplugin/activity/setting/items/SettingDoubleTextItem;
@@ -1901,8 +1901,9 @@ function Apply-GearopluginStubs {
     # Relabel plugin as Legacy Wearable (one-app UX) + M2 BnR titles (all locales)
     $resRoot = Join-Path $root 'res'
     $titleMap = @{
-        'appmanager_plugin_name' = 'Legacy Wearable'
+        'appmanager_plugin_name' = 'Legacy Plugin'
         'gearmanager_app_name' = 'Legacy Wearable'
+        'sap_app_name' = 'Legacy Accessory'
         'setting_account_and_backup' = 'Backup and Restore'
         'setting_account_and_backup_subtext' = 'Back up and restore watch data on this phone'
         'setting_account_and_backup_subtext_jpn' = 'Back up and restore watch data on this phone'
@@ -1937,6 +1938,12 @@ function Apply-GearopluginStubs {
 
     # Library catalog (local_store + Path A + Apps/Watch Faces entry rows)
     Apply-LwLibraryUiStubs $root
+
+    # About → Export logs (support zip)
+    & (Join-Path $PSScriptRoot 'Apply-LwLogExport.ps1')
+
+    # About: no stock Galaxy Store / runtime update UI (Manager owns suite updates)
+    & (Join-Path $PSScriptRoot 'Apply-LwAboutSanitize.ps1')
 
     # After library helper is on disk: 3rd-party preview fallbacks (keep asset seed first)
     Apply-WatchFacePreviewFallbacks
@@ -1991,7 +1998,7 @@ function Apply-GearopluginStubs {
     if ($script:ApplySamsungPayStubs) {
         Apply-PayEnablingAidlDescriptors $root
     } else {
-        Write-StubNote 'Samsung Pay stubs skipped (ApplySamsungPayStubs=false)'
+        Write-StubNote 'Samsung Pay stubs skipped (ApplySamsungPayStubs=false; RFE tabled)'
     }
 }
 

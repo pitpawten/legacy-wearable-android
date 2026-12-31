@@ -197,6 +197,17 @@ To update, install the new Manager APK over the old one, open Manager, and tap *
 
 To remove everything, tap **Uninstall all** in Manager, then uninstall Manager. The official Galaxy Wearable app is left alone. Uninstalling **Legacy Plugin** or clearing its data deletes the backups and Library files stored in it, so export any Library files you want to keep first.
 
+## Reporting problems
+
+Please include:
+
+- Phone model and Android / One UI version
+- Gear S3 model number
+- What you did and what happened
+- What Manager shows for each component, if installing failed
+- Whether your Buds or other Galaxy Watch still work
+- Support logs: **Legacy Wearable → Settings → About Legacy Wearable → Export logs**, then attach the zip when you report a bug. Do not use the hidden full logcat dump on the version line; that path clears logcat.
+
 ## Known limitations
 
 ### Encrypted RCS chats on Android 17

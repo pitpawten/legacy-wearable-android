@@ -29,7 +29,7 @@ This branch is the public alpha drop:
 - `releases/` — signed Manager and suite APKs (Manager uses a stable `legacy-wearable-setup-signed.apk` name)
 - `tools/lw-setup/` — source for Legacy Wearable Manager
 - `scripts/` — Windows PowerShell pipeline that decompiles, patches, rebuilds, and signs the three stock Samsung apps from **your own** factory APKs
-- `tools/lw-*-helper/` — Java helpers that the pipeline compiles to smali and injects into those patched apps
+- `tools/lw-*-helper/` — Java helpers that the pipeline compiles to smali and injects into those patched apps (including log export on About)
 - `assets/brand/` — Legacy Wearable icons and wordmarks used by the patch pipeline
 - `INSTALL.md` — end-user install guide
 
@@ -64,7 +64,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\run-all.ps1
 powershell -NoProfile -ExecutionPolicy Bypass -File .\tools\lw-setup\build.ps1
 ```
 
-`run-all.ps1` creates a local signing key if needed, decompiles and patches the three factory APKs, applies the first-sync, companion, and messaging/weather patches, then rebuilds and signs them into `patched\`. The Manager build embeds that signed trio.
+`run-all.ps1` creates a local signing key if needed, decompiles and patches the three factory APKs, applies the first-sync, companion, messaging/weather, About log-export, and About sanitize patches, then rebuilds and signs them into `patched\`. The Manager build embeds that signed trio.
 
 To install the rebuilt trio over USB or wireless debugging:
 

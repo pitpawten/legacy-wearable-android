@@ -42,6 +42,9 @@ import java.util.Set;
  * Display order: Wearable → Plugin → Accessory.
  * Install order: accessory → wearable → gearoplugin.
  * Uninstall order: plugin → wearable → accessory.
+ *
+ * <p>TODO: poll GitHub Releases for a newer Manager / embedded suite {@code versionCode}s
+ * and prompt in-app — see {@code tools/lw-setup/FUTURE-remote-updates.md}.
  */
 public class MainActivity extends Activity {
     public static final String ACTION_INSTALL_STATUS =
