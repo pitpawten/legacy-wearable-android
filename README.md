@@ -1,4 +1,4 @@
-# Legacy Wearable 0.3.8-alpha
+# Legacy Wearable (alpha)
 
 Legacy Wearable lets a Samsung Gear S3 work with a modern Samsung Galaxy phone. It runs beside the official Galaxy Wearable app, so Buds and newer Galaxy Watches can keep using the stock app.
 
@@ -6,11 +6,13 @@ This is unofficial alpha software. It is not affiliated with, endorsed by, or su
 
 ## What you install
 
-Most people only need one file from [releases/](releases/):
+Most people only need one file:
 
-- [`legacy-wearable-setup-0.3.8-alpha-signed.apk`](releases/legacy-wearable-setup-0.3.8-alpha-signed.apk) — Legacy Wearable Manager. It installs the other three apps.
+- **[`releases/legacy-wearable-setup-signed.apk`](releases/legacy-wearable-setup-signed.apk)** — Legacy Wearable Manager (always the current alpha build on this branch). It installs the other three apps.
 
-Those three apps are also published separately:
+Tagged builds with version numbers in the filename also appear on [GitHub Releases](https://github.com/pitpawten/legacy-wearable-android/releases/latest).
+
+Those three apps are also published separately under [`releases/`](releases/):
 
 | File | App | Role |
 |---|---|---|
@@ -24,7 +26,7 @@ Step-by-step phone setup is in [INSTALL.md](INSTALL.md).
 
 This branch is the public alpha drop:
 
-- `releases/` — signed 0.3.8-alpha APKs
+- `releases/` — signed Manager and suite APKs (Manager uses a stable `legacy-wearable-setup-signed.apk` name)
 - `tools/lw-setup/` — source for Legacy Wearable Manager
 - `scripts/` — Windows PowerShell pipeline that decompiles, patches, rebuilds, and signs the three stock Samsung apps from **your own** factory APKs
 - `tools/lw-*-helper/` — Java helpers that the pipeline compiles to smali and injects into those patched apps
@@ -50,7 +52,7 @@ originals\gearoplugin.apk    Gear S plugin
 originals\accessory.apk      Samsung Accessory Service
 ```
 
-The published 0.3.8-alpha apps were rebuilt from Galaxy Wearable `2.2.57.23102461`, Gear S plugin `2.2.03.23121551`, and Samsung Accessory Service `3.1.96.41110`. Other nearby builds may not take the same patches.
+Published builds here were rebuilt from Galaxy Wearable `2.2.57.23102461`, Gear S plugin `2.2.03.23121551`, and Samsung Accessory Service `3.1.96.41110`. Other nearby builds may not take the same patches.
 
 Then:
 
