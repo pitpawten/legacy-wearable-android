@@ -1,6 +1,6 @@
 # Legacy Wearable setup guide
 
-*Alpha release. Download the [latest Manager APK](https://github.com/pitpawten/legacy-wearable-android/releases/latest) or [`releases/legacy-wearable-setup-signed.apk`](releases/legacy-wearable-setup-signed.apk).*
+*Alpha release. Download the Manager APK from the [latest GitHub Release](https://github.com/pitpawten/legacy-wearable-android/releases/latest).*
 
 Legacy Wearable connects a Gear S3 to a modern Samsung phone. It runs alongside the official Galaxy Wearable app, so you can keep using that for your Buds or a newer Galaxy Watch. This guide covers the alpha release. Legacy Wearable is not affiliated with or supported by Samsung.
 
@@ -18,7 +18,7 @@ Don't rely on SOS or other emergency features in this alpha.
 
 ### 1. Install the APK
 
-Download [`legacy-wearable-setup-signed.apk`](releases/legacy-wearable-setup-signed.apk) to your phone and open it from your browser or file manager. If Android asks, allow that app to install unknown apps. Then tap **Install**.
+On [GitHub Releases](https://github.com/pitpawten/legacy-wearable-android/releases/latest), download the **Legacy Wearable Manager** APK for this version, then open it on your phone from your browser or file manager. If Android asks, allow that app to install unknown apps. Then tap **Install**.
 
 ![Install Legacy Wearable Manager](install/images/01-install-manager.png)
 

@@ -6,19 +6,19 @@ This is unofficial alpha software. It is not affiliated with, endorsed by, or su
 
 ## What you install
 
-Most people only need one file:
+Get APKs from **[GitHub Releases](https://github.com/pitpawten/legacy-wearable-android/releases/latest)** (use **Latest** at the top of the list).
 
-- **[`releases/legacy-wearable-setup-signed.apk`](releases/legacy-wearable-setup-signed.apk)** — Legacy Wearable Manager (always the current alpha build on this branch). It installs the other three apps.
+1. Download and install the **Legacy Wearable Manager** APK from that release. Manager installs the other three suite apps for you.
+2. Open Manager on your phone and tap **Install All Missing** (or **Update suite** if you already have an older build).
 
-Tagged builds (for example `legacy-wearable-setup-0.3.10-alpha-signed.apk`) also appear on [GitHub Releases](https://github.com/pitpawten/legacy-wearable-android/releases/latest).
+The same release page also has separate APKs if you ever need to install a single component by hand. Normal installs should start with Manager only.
 
-Those three apps are also published separately under [`releases/`](releases/):
-
-| File | App | Role |
-|---|---|---|
-| `wearable-signed.apk` | Legacy Wearable | App you open to pair and manage the Gear S3 |
-| `gearoplugin-signed.apk` | Legacy Plugin | Watch home screen, settings, and services |
-| `accessory-signed.apk` | Legacy Accessory | Bluetooth link and file transfer |
+| App | Role |
+|---|---|
+| Legacy Wearable Manager | Installs and updates the suite (start here) |
+| Legacy Wearable | App you open to pair and manage the Gear S3 |
+| Legacy Plugin | Watch home screen, settings, and services |
+| Legacy Accessory | Bluetooth link and file transfer |
 
 Step-by-step phone setup is in [INSTALL.md](INSTALL.md).
 
@@ -26,7 +26,7 @@ Step-by-step phone setup is in [INSTALL.md](INSTALL.md).
 
 This branch is the public alpha drop:
 
-- `releases/` — signed Manager and suite APKs (Manager uses a stable `legacy-wearable-setup-signed.apk` name)
+- `releases/` — copies of the signed Manager and suite APKs (mirrors [GitHub Releases](https://github.com/pitpawten/legacy-wearable-android/releases); **download from Releases** for installs)
 - `tools/lw-setup/` — source for Legacy Wearable Manager
 - `scripts/` — Windows PowerShell pipeline that decompiles, patches, rebuilds, and signs the three stock Samsung apps from **your own** factory APKs
 - `tools/lw-*-helper/` — Java helpers that the pipeline compiles to smali and injects into those patched apps (including log export on About)
