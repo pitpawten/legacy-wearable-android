@@ -25,6 +25,7 @@
     <string name="install_missing">Install All Missing</string>
     <string name="update_suite">Update suite</string>
     <string name="reinstall_all">Reinstall all</string>
+    <string name="support_logs">Export logs</string>
     <string name="uninstall_all">Uninstall all</string>
     <string name="row_install">Install</string>
     <string name="row_update">Update</string>

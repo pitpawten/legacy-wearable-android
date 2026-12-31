@@ -10,7 +10,7 @@ Most people only need one file:
 
 - **[`releases/legacy-wearable-setup-signed.apk`](releases/legacy-wearable-setup-signed.apk)** — Legacy Wearable Manager (always the current alpha build on this branch). It installs the other three apps.
 
-Tagged builds with version numbers in the filename also appear on [GitHub Releases](https://github.com/pitpawten/legacy-wearable-android/releases/latest).
+Tagged builds (for example `legacy-wearable-setup-0.3.10-alpha-signed.apk`) also appear on [GitHub Releases](https://github.com/pitpawten/legacy-wearable-android/releases/latest).
 
 Those three apps are also published separately under [`releases/`](releases/):
 

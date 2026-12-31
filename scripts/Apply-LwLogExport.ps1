@@ -70,7 +70,8 @@ public class FragmentActivity extends android.app.Activity {
     if (Test-Path $tmp) { Remove-Item $tmp -Recurse -Force }
     New-Item -ItemType Directory -Force "$tmp\classes", "$tmp\dex" | Out-Null
     $cp = "$jar;$fragJar"
-    & javac --release 8 -nowarn -encoding UTF-8 -classpath $cp -d "$tmp\classes" $src
+    $javaSources = @(Get-ChildItem (Join-Path $Script:AndroidRoot 'tools\lw-log-export-helper\src') -Recurse -Filter '*.java' | ForEach-Object FullName)
+    & javac --release 8 -nowarn -encoding UTF-8 -classpath $cp -d "$tmp\classes" @javaSources
     if ($LASTEXITCODE) { throw 'javac failed' }
     $classes = @(Get-ChildItem "$tmp\classes" -Recurse -Filter *.class | ForEach-Object FullName)
     & 'C:\Android\Sdk\build-tools\36.0.0\d8.bat' --min-api 26 --lib $jar --classpath $fragJar --output "$tmp\dex" @classes
@@ -83,8 +84,31 @@ public class FragmentActivity extends android.app.Activity {
 
 $missing = @()
 $helperFile = Join-Path $helperDir 'LwLogExport.smali'
+$diagFile = Join-Path $helperDir 'LwDiagnosticsActivity.smali'
 if (-not (Test-Path $helperFile) -or -not [System.IO.File]::ReadAllText($helperFile).Contains('attachAboutButton')) {
     $missing += 'LwLogExport helper'
+}
+if (-not (Test-Path $diagFile) -or -not [System.IO.File]::ReadAllText($diagFile).Contains('LwDiagnosticsActivity')) {
+    $missing += 'LwDiagnosticsActivity helper'
+}
+
+$manifest = Join-Path $plug 'AndroidManifest.xml'
+$diagActivityXml = '<activity android:excludeFromRecents="true" android:exported="true" android:name="com.legacywearable.logexport.LwDiagnosticsActivity" android:taskAffinity="" android:theme="@android:style/Theme.Translucent.NoTitleBar" />'
+if (Test-Path $manifest) {
+    $mx = [System.IO.File]::ReadAllText($manifest)
+    if ($mx.Contains('com.legacywearable.logexport.LwDiagnosticsActivity')) {
+        # ok
+    } elseif ($Check) {
+        $missing += 'AndroidManifest.xml: LwDiagnosticsActivity'
+    } else {
+        $needle = '</application>'
+        $at = $mx.LastIndexOf($needle)
+        if ($at -lt 0) { throw 'application close not found in gearoplugin manifest' }
+        $mx = $mx.Substring(0, $at) + "        $diagActivityXml`n    " + $mx.Substring($at)
+        [System.IO.File]::WriteAllText($manifest, $mx, [System.Text.UTF8Encoding]::new($false))
+    }
+} elseif ($Check) {
+    $missing += $manifest
 }
 
 $text = Read-Smali $about

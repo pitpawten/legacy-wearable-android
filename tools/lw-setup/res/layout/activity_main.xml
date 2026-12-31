@@ -106,6 +106,17 @@
             android:visibility="gone" />
 
         <Button
+            android:id="@+id/btn_support_logs"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:layout_marginTop="8dp"
+            android:background="@android:color/transparent"
+            android:text="@string/support_logs"
+            android:textAllCaps="false"
+            android:textColor="#FFB0B0B0"
+            android:textSize="14sp" />
+
+        <Button
             android:id="@+id/btn_uninstall_all"
             android:layout_width="match_parent"
             android:layout_height="48dp"

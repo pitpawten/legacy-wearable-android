@@ -1,5 +1,6 @@
 package com.legacywearable.logexport;
 
+import android.app.Activity;
 import android.content.Context;
 import android.content.Intent;
 import android.net.Uri;
@@ -101,7 +102,7 @@ public final class LwLogExport {
             String err = null;
             File zip = null;
             try {
-                zip = collectAndZip(app);
+                zip = collectSupportZip(app);
             } catch (Exception e) {
                 Log.e(TAG, "export failed", e);
                 err = e.getMessage() != null ? e.getMessage() : e.getClass().getSimpleName();
@@ -127,7 +128,8 @@ public final class LwLogExport {
         }, "lw-log-export").start();
     }
 
-    private static File collectAndZip(Context app) throws Exception {
+    /** Plugin-process support bundle (About export and Manager-triggered diagnostics). */
+    public static File collectSupportZip(Context app) throws Exception {
         // Phone-only: LongLife dumpstate files. Do not call HostManagerInterface.requestGearLog()
         // (it sends MGR_SAMSUNGMEMBERS_DUMPFILE_REQ to the watch and can crash SAFileTransfer).
         refreshPhoneLongLifeDump(app);
@@ -237,9 +239,13 @@ public final class LwLogExport {
         try {
             proc = Runtime.getRuntime().exec(new String[] {
                     "logcat", "-d", "-v", "threadtime",
+                    "SetupWizardConnectFragment:V", "HMLaunchActivity:V",
+                    "ConnectionManager:V", "HostManagerInterface:V", "BluetoothDeviceUtil:V",
+                    "LwPermsActivity:V", "LwRuntimePerms:V",
                     "HostManager:V", "ConnectionPresenter:V", "LongLifeLogger:V",
                     "MLogger:V", "SASPLog:V", "CollectDump:V", "LwLogExport:V",
-                    "com.legacywearable:V", "AndroidRuntime:E", "*:S"
+                    "LwDiagnosticsActivity:V",
+                    "LwSupportLogs:V", "com.legacywearable:V", "AndroidRuntime:E", "*:S"
             });
             StringBuilder sb = new StringBuilder();
             try (BufferedReader r = new BufferedReader(new InputStreamReader(proc.getInputStream()))) {
@@ -336,6 +342,33 @@ public final class LwLogExport {
             Log.e(TAG, "share failed", e);
             Toast.makeText(activity, "Couldn't share: " + e.getMessage(), Toast.LENGTH_LONG).show();
         }
+    }
+
+    public static Uri uriForZip(Context context, File file) throws Exception {
+        return getFileUri(context, file);
+    }
+
+    public static void shareZipFromActivity(Activity activity, File zip) {
+        if (activity == null || zip == null) {
+            return;
+        }
+        try {
+            Uri uri = getFileUri(activity, zip);
+            Intent send = new Intent(Intent.ACTION_SEND);
+            send.setType("application/zip");
+            send.putExtra(Intent.EXTRA_STREAM, uri);
+            send.putExtra(Intent.EXTRA_SUBJECT, zip.getName());
+            send.putExtra(Intent.EXTRA_TEXT, "Legacy Wearable support logs");
+            send.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+            activity.startActivity(Intent.createChooser(send, "Export logs"));
+        } catch (Exception e) {
+            Log.e(TAG, "share failed", e);
+            Toast.makeText(activity, "Couldn't share: " + e.getMessage(), Toast.LENGTH_LONG).show();
+        }
+    }
+
+    public static Uri uriForExportedZip(Context context, File file) throws Exception {
+        return getFileUri(context, file);
     }
 
     private static Uri getFileUri(Context context, File file) throws Exception {

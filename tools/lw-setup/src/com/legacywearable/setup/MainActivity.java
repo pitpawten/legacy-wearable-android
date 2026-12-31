@@ -151,6 +151,15 @@ public class MainActivity extends Activity {
         btnInstall = (Button) findViewById(R.id.btn_install);
         btnReinstall = (Button) findViewById(R.id.btn_reinstall);
         btnUninstallAll = (Button) findViewById(R.id.btn_uninstall_all);
+        Button btnSupportLogs = (Button) findViewById(R.id.btn_support_logs);
+        if (btnSupportLogs != null) {
+            btnSupportLogs.setOnClickListener(new View.OnClickListener() {
+                @Override public void onClick(View v) {
+                    if (busy()) return;
+                    LwSupportLogs.start(MainActivity.this);
+                }
+            });
+        }
 
         inflateRows();
         warmEmbeddedVersions();
@@ -204,9 +213,12 @@ public class MainActivity extends Activity {
         handleUninstallCallback(intent);
     }
 
+    private static MainActivity sInstanceForReport;
+
     @Override
     protected void onResume() {
         super.onResume();
+        sInstanceForReport = this;
         if (pendingInstallJob != null
                 && Build.VERSION.SDK_INT >= 26
                 && getPackageManager().canRequestPackageInstalls()) {
@@ -235,6 +247,14 @@ public class MainActivity extends Activity {
         if (!installing) {
             refreshUi();
         }
+    }
+
+    @Override
+    protected void onPause() {
+        if (sInstanceForReport == this) {
+            sInstanceForReport = null;
+        }
+        super.onPause();
     }
 
     @Override
@@ -844,6 +864,8 @@ public class MainActivity extends Activity {
         super.onActivityResult(requestCode, resultCode, data);
         if (requestCode == REQ_PERMS) {
             PermGate.complete();
+        } else if (requestCode == LwSupportLogs.REQUEST_PLUGIN_DIAG) {
+            LwSupportLogs.onPluginDiagResult(this, resultCode, data);
         }
     }
 
@@ -1159,6 +1181,22 @@ public class MainActivity extends Activity {
         }
         Toast.makeText(this, "Suite install incomplete — install missing components first",
                 Toast.LENGTH_LONG).show();
+    }
+
+    static long readEmbeddedVersionCodeForReport(MainActivity activity, String assetName) {
+        return activity.readEmbeddedVersionCode(assetName);
+    }
+
+    static String formatInstallFailuresForReport() {
+        MainActivity a = sInstanceForReport;
+        if (a == null || a.lastFailByPackage.isEmpty()) {
+            return "";
+        }
+        StringBuilder sb = new StringBuilder();
+        for (Map.Entry<String, String> e : a.lastFailByPackage.entrySet()) {
+            sb.append(e.getKey()).append('=').append(e.getValue()).append('\n');
+        }
+        return sb.toString();
     }
 
     private static final class ComponentDef {

@@ -206,7 +206,7 @@ Please include:
 - What you did and what happened
 - What Manager shows for each component, if installing failed
 - Whether your Buds or other Galaxy Watch still work
-- Support logs: **Legacy Wearable → Settings → About Legacy Wearable → Export logs**, then attach the zip when you report a bug. Do not use the hidden full logcat dump on the version line; that path clears logcat.
+- Logs for bug reports: **Legacy Wearable Manager** (wrench icon) → **Export logs**, then attach the zip. If you are already connected in the app, **Legacy Wearable → Settings → About Legacy Wearable → Export logs** also works. Do not use the hidden full logcat dump on the version line; that path clears logcat.
 
 ## Known limitations
 
