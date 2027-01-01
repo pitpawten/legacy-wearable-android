@@ -1441,6 +1441,38 @@ function Apply-MessagesResetSafety {
     }
 }
 
+function Apply-SaReminderConnectionStub {
+    # SAReminderConnectionReceiver calls ReminderProvider via ContentResolver; unsigned LW
+    # gets SecurityException and crashes HostManager in :gearoplugin on connect (Fold7 alpha).
+    $path = Join-Path $Script:AndroidRoot 'decompiled\gearoplugin\smali_classes2\com\samsung\accessory\saproviders\sareminder\SAReminderConnectionReceiver.smali'
+    if (-not (Test-Path $path)) {
+        Write-StubNote 'SAReminderConnectionReceiver.smali missing - skip'
+        return
+    }
+    $marker = 'onReceive skipped (legacy dual-stack): no Samsung Reminder provider access'
+    $t = [System.IO.File]::ReadAllText($path)
+    if ($t -match [regex]::Escape($marker)) {
+        Write-StubNote 'SAReminderConnectionReceiver onReceive noop already applied'
+        return
+    }
+    $onReceive = @"
+.method public onReceive(Landroid/content/Context;Landroid/content/Intent;)V
+    .locals 2
+
+    const-string v0, "SAReminderConn"
+
+    const-string v1, "$marker"
+
+    invoke-static {v0, v1}, Lcom/samsung/accessory/saproviders/sareminder/utils/SALog;->i(Ljava/lang/String;Ljava/lang/String;)I
+
+    return-void
+.end method
+"@
+    if (Set-SmaliMethodBody -Path $path -MethodSig '.method public onReceive(Landroid/content/Context;Landroid/content/Intent;)V' -NewBody $onReceive) {
+        Write-StubNote 'SAReminderConnectionReceiver onReceive noop (Reminder provider SecurityException)'
+    }
+}
+
 function Apply-GearopluginStubs {
     $root = Join-Path $Script:AndroidRoot 'decompiled\gearoplugin'
     Apply-WatchFacePreviewSeedFix
@@ -1450,6 +1482,7 @@ function Apply-GearopluginStubs {
     Apply-IdlePreviewEnsure
     Apply-PseudoStoreWarmSeed
     Apply-MessagesResetSafety
+    Apply-SaReminderConnectionStub
 
     # RFE-2 V1: force phone-local BnR (skip SA/cloud rail) + hide SA / Remote connection rows
     $bnrFrag = Join-Path $root 'smali_classes2\com\samsung\android\gearoplugin\activity\setting\HMAccountAndBackupFragment.smali'
